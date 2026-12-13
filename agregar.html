@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito de Compras — Creaciones Jany</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        body {
+            background: #fff5f8;
+            color: #5a2040;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+        }
+
+        /* ========== CABECERA CON LOGO Y ESCARCHITAS ========== */
+        header {
+            background: #fdd9e4;
+            padding: 15px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .logo-contenedor {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+        }
+
+        .mariposa img {
+            height: 50px;
+            width: auto;
+            pointer-events: none;
+        }
+
+        /* ✨ Contenedor del texto con escarchitas */
+        .texto-contenedor {
+            position: relative;
+            display: inline-block;
+            overflow: hidden;
+        }
+
+        .escarcha-contenedor {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .escarcha {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: #ffffff;
+            border-radius: 50%;
+            box-shadow: 0 0 8px rgba(255, 255, 255, 0.8), 0 0 12px rgba(255, 255, 255, 0.4);
+            animation: caerTexto linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes caerTexto {
+            0% { transform: translateY(-10px); opacity: 0; }
+            15% { opacity: 0.9; }
+            85% { opacity: 0.9; }
+            100% { transform: translateY(100%); opacity: 0; }
+        }
+
+        .texto-linea {
+            position: relative;
+            z-index: 1;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            white-space: nowrap;
+            background: linear-gradient(90deg, #b8960c, #d4af37, #ffd700, #e6c300, #b8960c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #802b54;
+            margin-left: 25px;
+            font-size: 16px;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #b74175;
+        }
+
+        h1 {
+            text-align: center;
+            color: #802b54;
+            margin: 35px 15px 15px;
+            font-size: 27px;
+        }
+
+        .contenedor-carrito {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+            width: 100%;
+        }
+
+        .producto-carrito {
+            background: white;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            box-shadow: 0 4px 8px rgba(128, 43, 84, 0.1);
+        }
+
+        .producto-carrito img {
+            width: 130px;
+            height: 120px;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .informacion {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .informacion h3 {
+            color: #802b54;
+            margin-bottom: 10px;
+        }
+
+        .informacion p {
+            margin-bottom: 7px;
+            line-height: 1.4;
+        }
+
+        .controles {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .controles button {
+            background: #802b54;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 7px 12px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s ease;
+        }
+
+        .controles button:hover {
+            background: #6a2445;
+        }
+
+        .cantidad-mostrada {
+            font-weight: bold;
+            min-width: 20px;
+            text-align: center;
+        }
+
+        .subtotal {
+            color: #802b54;
+            font-weight: bold;
+            font-size: 18px;
+            margin-top: 10px;
+        }
+
+        .boton-comprar {
+            display: inline-block;
+            background: linear-gradient(135deg, #d4af37, #b8960c);
+            color: #ffffff;
+            border: none;
+            border-radius: 7px;
+            padding: 10px 20px;
+            margin-top: 12px;
+            font-size: 15px;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .boton-comprar:hover {
+            background: linear-gradient(135deg, #b8960c, #9a7c0a);
+            transform: translateY(-1px);
+        }
+
+        .vacio {
+            background: white;
+            border-radius: 12px;
+            padding: 35px 20px;
+            text-align: center;
+            line-height: 1.8;
+            box-shadow: 0 4px 8px rgba(128, 43, 84, 0.1);
+        }
+
+        .vacio h2 {
+            color: #802b54;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            background: #fdd9e4;
+            padding: 20px 30px;
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        .pie-texto {
+            color: #5a2040;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* ========== TABLETS ========== */
+        @media (min-width: 769px) and (max-width: 1024px) {
+
+            header {
+                padding: 15px 20px;
+                gap: 15px;
+            }
+
+            .logo-contenedor {
+                gap: 10px;
+            }
+
+            .texto-linea {
+                font-size: 14px;
+                white-space: normal;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 10px;
+            }
+
+            nav a {
+                margin-left: 0;
+                font-size: 14px;
+            }
+
+            .contenedor-carrito {
+                padding: 18px;
+            }
+
+            .producto-carrito {
+                gap: 15px;
+            }
+
+        }
+
+        /* ========== CELULARES ========== */
+        @media (max-width: 768px) {
+
+            header {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+                padding: 15px 12px;
+            }
+
+            .logo-contenedor {
+                width: 100%;
+                flex-direction: row;
+                justify-content: center;
+                gap: 8px;
+            }
+
+            .mariposa img {
+                height: 45px;
+            }
+
+            .texto-contenedor {
+                min-width: 0;
+                max-width: calc(100% - 53px);
+            }
+
+            .texto-linea {
+                font-size: clamp(10px, 3.2vw, 13px);
+                white-space: normal;
+                overflow-wrap: anywhere;
+                text-align: center;
+            }
+
+            nav {
+                width: 100%;
+                justify-content: center;
+                align-items: center;
+                gap: 8px 15px;
+            }
+
+            nav a {
+                margin: 0;
+                font-size: 14px;
+            }
+
+            h1 {
+                font-size: 22px;
+                margin: 28px 10px 12px;
+            }
+
+            .contenedor-carrito {
+                width: 100%;
+                padding: 15px;
+            }
+
+            .producto-carrito {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                padding: 18px 14px;
+                gap: 12px;
+            }
+
+            .producto-carrito img {
+                width: 180px;
+                height: 160px;
+            }
+
+            .informacion {
+                width: 100%;
+                min-width: 0;
+            }
+
+            .informacion h3 {
+                overflow-wrap: anywhere;
+            }
+
+            .controles {
+                justify-content: center;
+            }
+
+            .subtotal {
+                font-size: 17px;
+            }
+
+            .boton-comprar {
+                margin-top: 12px;
+            }
+
+            .vacio {
+                padding: 28px 15px;
+                overflow-wrap: anywhere;
+            }
+
+            footer {
+                padding: 20px 15px;
+                margin-top: 40px;
+            }
+
+            .pie-texto {
+                font-size: 13px;
+            }
+        }
+
+        /* ========== CELULARES PEQUEÑOS ========== */
+        @media (max-width: 380px) {
+
+            .mariposa img {
+                height: 38px;
+            }
+
+            .texto-linea {
+                font-size: 10px;
+                letter-spacing: 0.5px;
+            }
+
+            nav {
+                gap: 8px 10px;
+            }
+
+            nav a {
+                font-size: 13px;
+            }
+
+            h1 {
+                font-size: 20px;
+            }
+
+            .contenedor-carrito {
+                padding: 10px;
+            }
+
+            .producto-carrito img {
+                width: 150px;
+                height: 140px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body oncontextmenu="return false;">
+
+<header>
+    <div class="logo-contenedor">
+        <div class="mariposa">
+            <img src="img/logo.png" alt="Mariposa de Jany">
+        </div>
+
+        <div class="texto-contenedor">
+            <div class="escarcha-contenedor" id="escarchas-texto"></div>
+            <div class="texto-linea">CREACIONES DETALLES Y SOUVENIRS JANY</div>
+        </div>
+    </div>
+
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="historia.html">Historia</a>
+        <a href="cotizacion.html">Cotización</a>
+        <a href="contactanos.html">Contáctanos</a>
+        <a href="galeria.html">Galería</a>
+        <a href="plantillas.html">Plantillas</a>
+        <a href="agregar.html">Compras</a>
+    </nav>
+</header>
+
+<h1>CARRITO DE COMPRAS</h1>
+
+<main class="contenedor-carrito">
+
+    <section id="lista-carrito"></section>
+
+</main>
+
+<footer>
+    <p class="pie-texto">© 2026 Creaciones, Detalles y Souvenirs Jany — Todos los derechos reservados.</p>
+</footer>
+
+<!-- ✨ Escarchitas blancas y lentitas cayendo sobre el nombre -->
+<script>
+    function crearEscarcha() {
+        const contenedor = document.getElementById('escarchas-texto');
+        const escarcha = document.createElement('div');
+        escarcha.classList.add('escarcha');
+
+        const tamano = Math.random() * 4 + 3;
+        escarcha.style.width = tamano + 'px';
+        escarcha.style.height = tamano + 'px';
+        escarcha.style.left = Math.random() * 100 + '%';
+
+        const duracion = Math.random() * 3 + 4;
+        escarcha.style.animationDuration = duracion + 's';
+        escarcha.style.opacity = Math.random() * 0.3 + 0.7;
+
+        contenedor.appendChild(escarcha);
+
+        setTimeout(() => escarcha.remove(), duracion * 1000);
+    }
+
+    setInterval(crearEscarcha, 450);
+
+    // ========== CARRITO DE COMPRAS ==========
+    const CLAVE_CARRITO = "carritoJany";
+
+    const listaCarrito = document.getElementById("lista-carrito");
+
+    const formatoDinero = new Intl.NumberFormat("es-MX", {
+        style: "currency",
+        currency: "MXN"
+    });
+
+    function obtenerCarrito() {
+        try {
+            const datos = JSON.parse(
+                localStorage.getItem(CLAVE_CARRITO)
+            );
+
+            return Array.isArray(datos) ? datos : [];
+        } catch (error) {
+            return [];
+        }
+    }
+
+    function guardarCarrito(carrito) {
+        localStorage.setItem(
+            CLAVE_CARRITO,
+            JSON.stringify(carrito)
+        );
+    }
+
+    function mostrarCarrito() {
+        const carrito = obtenerCarrito();
+
+        listaCarrito.innerHTML = "";
+
+        if (carrito.length === 0) {
+            const mensaje = document.createElement("div");
+            mensaje.className = "vacio";
+
+            const titulo = document.createElement("h2");
+            titulo.textContent = "Tu carrito está vacío";
+
+            const texto = document.createElement("p");
+            texto.textContent = "Todavía no has agregado productos a tu compra.";
+
+            mensaje.append(titulo, texto);
+            listaCarrito.appendChild(mensaje);
+
+            return;
+        }
+
+        carrito.forEach((producto, indice) => {
+            const precio = Number(producto.precio);
+            const cantidad = Number(producto.cantidad);
+            const subtotal = precio * cantidad;
+
+            const tarjeta = document.createElement("article");
+            tarjeta.className = "producto-carrito";
+
+            const imagen = document.createElement("img");
+            imagen.src = producto.imagen;
+            imagen.alt = producto.nombre;
+
+            const informacion = document.createElement("div");
+            informacion.className = "informacion";
+
+            const nombre = document.createElement("h3");
+            nombre.textContent = producto.nombre;
+
+            const precioTexto = document.createElement("p");
+            precioTexto.textContent =
+                "Precio unitario: " + formatoDinero.format(precio);
+
+            const controles = document.createElement("div");
+            controles.className = "controles";
+
+            const botonMenos = document.createElement("button");
+            botonMenos.type = "button";
+            botonMenos.textContent = "−";
+            botonMenos.setAttribute("aria-label", "Disminuir cantidad");
+
+            botonMenos.addEventListener("click", () => {
+                cambiarCantidad(indice, -1);
+            });
+
+            const cantidadTexto = document.createElement("span");
+            cantidadTexto.className = "cantidad-mostrada";
+            cantidadTexto.textContent = cantidad;
+
+            const botonMas = document.createElement("button");
+            botonMas.type = "button";
+            botonMas.textContent = "+";
+            botonMas.setAttribute("aria-label", "Aumentar cantidad");
+
+            botonMas.addEventListener("click", () => {
+                cambiarCantidad(indice, 1);
+            });
+
+            controles.append(
+                botonMenos,
+                cantidadTexto,
+                botonMas
+            );
+
+            const subtotalTexto = document.createElement("p");
+            subtotalTexto.className = "subtotal";
+            subtotalTexto.textContent =
+                "Subtotal: " + formatoDinero.format(subtotal);
+
+            const botonComprar = document.createElement("a");
+            botonComprar.href = "comprar.html";
+            botonComprar.className = "boton-comprar";
+            botonComprar.textContent = "Comprar";
+
+            informacion.append(
+                nombre,
+                precioTexto,
+                controles,
+                subtotalTexto,
+                botonComprar
+            );
+
+            tarjeta.append(imagen, informacion);
+            listaCarrito.appendChild(tarjeta);
+        });
+    }
+
+    function cambiarCantidad(indice, cambio) {
+        const carrito = obtenerCarrito();
+
+        if (!carrito[indice]) return;
+
+        carrito[indice].cantidad =
+            Number(carrito[indice].cantidad) + cambio;
+
+        if (carrito[indice].cantidad <= 0) {
+            carrito.splice(indice, 1);
+        }
+
+        guardarCarrito(carrito);
+        mostrarCarrito();
+    }
+
+    mostrarCarrito();
+</script>
+
+</body>
+</html>

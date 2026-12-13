@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compras — Creaciones, Detalles y Souvenirs Jany</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        body {
+            background-color: #fff9fc;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        img { border: none; draggable: false; }
+
+        /* ========== CABECERA CON LOGO Y ESCARCHITAS ========== */
+        header {
+            background-color: #fdd9e4;
+            padding: 15px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .logo-contenedor {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+        }
+
+        .mariposa img {
+            height: 50px;
+            pointer-events: none;
+        }
+
+        .texto-contenedor {
+            position: relative;
+            display: inline-block;
+            overflow: hidden;
+        }
+
+        .escarcha-contenedor {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .escarcha {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: #ffffff;
+            border-radius: 50%;
+            box-shadow: 0 0 8px rgba(255, 255, 255, 0.8), 0 0 12px rgba(255, 255, 255, 0.4);
+            animation: caerTexto linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes caerTexto {
+            0% { transform: translateY(-10px); opacity: 0; }
+            15% { opacity: 0.9; }
+            85% { opacity: 0.9; }
+            100% { transform: translateY(100%); opacity: 0; }
+        }
+
+        .texto-linea {
+            font-size: 16px;
+            letter-spacing: 1px;
+            white-space: nowrap;
+            background: linear-gradient(90deg, #b8960c, #d4af37, #ffd700, #e6c300, #b8960c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #802b54;
+            font-size: 16px;
+            margin-left: 25px;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #b74175;
+        }
+
+        /* ========== ÁREA EN BLANCO ========== */
+        .espacio-vacio {
+            min-height: calc(100vh - 200px);
+        }
+
+        /* ========== PIE DE PÁGINA ========== */
+        .pie-pagina {
+            background-color: #fdd9e4;
+            padding: 20px 30px;
+            margin-top: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .pie-izquierda {
+            color: #5a2040;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .pie-derecha {
+            color: #802b54;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        /* ========== RESPONSIVO ========== */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px 20px;
+            }
+
+            .logo-contenedor {
+                flex-direction: row;
+                justify-content: center;
+            }
+
+            nav {
+                text-align: center;
+                justify-content: center;
+            }
+
+            nav a {
+                margin: 0 10px;
+            }
+
+            .texto-linea {
+                font-size: 13px;
+            }
+
+            .pie-pagina {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body oncontextmenu="return false;">
+
+<!-- CABECERA -->
+<header>
+    <div class="logo-contenedor">
+        <div class="mariposa">
+            <img src="img/logo.png" alt="Mariposa">
+        </div>
+        <div class="texto-contenedor">
+            <div class="escarcha-contenedor" id="escarchas-texto"></div>
+            <div class="texto-linea">CREACIONES DETALLES y SOUVENIRS JANY</div>
+        </div>
+    </div>
+
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="historia.html">Historia</a>
+        <a href="cotizacion.html">Cotización</a>
+        <a href="contactanos.html">Contáctanos</a>
+        <a href="galeria.html">Galería</a>
+        <a href="plantillas.html">Plantillas</a>
+        <a href="compras.html">Compras</a>
+    </nav>
+</header>
+
+<!-- ESPACIO EN BLANCO PARA TU CONTENIDO -->
+<section class="espacio-vacio">
+    <!-- Aquí puedes agregar el contenido de tu carrito de compras cuando estés lista ✨ -->
+</section>
+
+<!-- PIE DE PÁGINA -->
+<footer class="pie-pagina">
+    <div class="pie-izquierda">
+        © 2026 Creaciones, Detalles y Souvenirs Jany — Todos los derechos reservados.<br>
+        Las imágenes son propiedad exclusiva
+    </div>
+    <div class="pie-derecha">
+        Hecho con mucho amor ❤️
+    </div>
+</footer>
+
+<!-- ✨ Escarchitas blancas y lentitas cayendo sobre el nombre -->
+<script>
+    function crearEscarcha() {
+        const contenedor = document.getElementById('escarchas-texto');
+        const escarcha = document.createElement('div');
+        escarcha.classList.add('escarcha');
+        
+        const tamano = Math.random() * 4 + 3;
+        escarcha.style.width = tamano + 'px';
+        escarcha.style.height = tamano + 'px';
+        escarcha.style.left = Math.random() * 100 + '%';
+        
+        const duracion = Math.random() * 3 + 4;
+        escarcha.style.animationDuration = duracion + 's';
+        escarcha.style.opacity = Math.random() * 0.3 + 0.7;
+        
+        contenedor.appendChild(escarcha);
+        
+        setTimeout(() => escarcha.remove(), duracion * 1000);
+    }
+
+    setInterval(crearEscarcha, 450);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitar Cotización — Creaciones, Detalles y Souvenirs Jany</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #fff9fc;
+            font-family: 'Segoe UI', 'Georgia', serif;
+            color: #5a2445;
+            line-height: 1.6;
+            width: 100%;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            border: none;
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* CABECERA */
+        header {
+            background-color: #fdd9e4;
+            padding: 15px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .logo-contenedor {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+            min-width: 0;
+            max-width: 100%;
+        }
+
+        .mariposa img {
+            height: 50px;
+            width: auto;
+            pointer-events: none;
+            display: block;
+        }
+
+        .texto-contenedor {
+            position: relative;
+            display: inline-block;
+            overflow: hidden;
+            min-width: 0;
+            max-width: 100%;
+        }
+
+        .escarcha-contenedor {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .escarcha {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: #ffffff;
+            border-radius: 50%;
+            box-shadow:
+                0 0 8px rgba(255, 255, 255, 0.8),
+                0 0 12px rgba(255, 255, 255, 0.4);
+            animation: caerTexto linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes caerTexto {
+            0% {
+                transform: translateY(-10px);
+                opacity: 0;
+            }
+            15%, 85% {
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(100%);
+                opacity: 0;
+            }
+        }
+
+        .texto-linea {
+            font-size: 16px;
+            letter-spacing: 1px;
+            white-space: nowrap;
+            background: linear-gradient(
+                90deg,
+                #b8960c,
+                #d4af37,
+                #ffd700,
+                #e6c300,
+                #b8960c
+            );
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        nav a {
+            color: #802b54;
+            font-size: 16px;
+            margin-left: 25px;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #b74175;
+        }
+
+        /* CONTENEDOR PRINCIPAL */
+        .contenedor {
+            width: 100%;
+            max-width: 1000px;
+            margin: 80px auto;
+            padding: 0 40px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+
+        /* IMAGEN Y BOTÓN */
+        .lado-imagen {
+            flex: 1;
+            min-width: 0;
+            text-align: center;
+            margin-top: 110px;
+        }
+
+        .imagen-principal {
+            display: block;
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(128, 43, 84, 0.12);
+            margin: 0 auto 25px;
+            transition: transform 0.6s ease;
+        }
+
+        .imagen-principal:hover {
+            transform: translateY(-10px);
+        }
+
+        .boton-plantillas {
+            display: inline-block;
+            background: linear-gradient(135deg, #b74175, #802b54);
+            color: #ffffff;
+            font-size: 17px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            padding: 12px 50px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(128, 43, 84, 0.25);
+            transition: all 0.3s ease;
+        }
+
+        .boton-plantillas:hover {
+            background: linear-gradient(135deg, #9c3663, #802b54);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(128, 43, 84, 0.3);
+        }
+
+        /* FORMULARIO */
+        .lado-formulario {
+            flex: 1;
+            min-width: 0;
+            background: #ffffff;
+            padding: 35px;
+            border-radius: 14px;
+            box-shadow: 0 6px 20px rgba(128, 43, 84, 0.08);
+        }
+
+        .lado-formulario h1 {
+            text-align: center;
+            font-size: 28px;
+            color: #802b54;
+            margin-bottom: 30px;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 15px;
+            color: #6a2c50;
+            font-weight: 500;
+        }
+
+        input,
+        select,
+        textarea {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            border: 1px solid #f0d6e0;
+            border-radius: 6px;
+            font-size: 15px;
+            background: #fefafb;
+            color: #5a2445;
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #b74175;
+            background: #ffffff;
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            background: linear-gradient(135deg, #b74175, #9c3663);
+            color: #ffffff;
+            border: none;
+            padding: 14px;
+            font-size: 17px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button[type="submit"]:hover {
+            background: linear-gradient(135deg, #9c3663, #802b54);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(156, 54, 99, 0.25);
+        }
+
+        /* PIE DE PÁGINA */
+        .pie-pagina {
+            background-color: #fdd9e4;
+            padding: 20px 30px;
+            margin-top: 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .pie-izquierda {
+            color: #5a2040;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .pie-derecha {
+            color: #802b54;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        /* CELULARES */
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                align-items: center;
+                gap: 14px;
+                padding: 14px 12px;
+            }
+
+            .logo-contenedor {
+                width: 100%;
+                justify-content: center;
+                gap: 8px;
+            }
+
+            .mariposa img {
+                height: 38px;
+            }
+
+            .texto-contenedor {
+                max-width: calc(100% - 48px);
+            }
+
+            .texto-linea {
+                white-space: normal;
+                overflow-wrap: anywhere;
+                text-align: center;
+                font-size: clamp(10px, 3.2vw, 13px);
+                letter-spacing: 0.3px;
+            }
+
+            nav {
+                width: 100%;
+                justify-content: center;
+                gap: 8px 14px;
+            }
+
+            nav a {
+                margin: 0;
+                font-size: 13px;
+            }
+
+            .contenedor {
+                max-width: 560px;
+                margin: 28px auto 40px;
+                padding: 0 14px;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 28px;
+            }
+
+            .lado-imagen {
+                width: 100%;
+                margin-top: 0;
+            }
+
+            .imagen-principal {
+                max-width: 340px;
+                margin-bottom: 20px;
+            }
+
+            .boton-plantillas {
+                max-width: 100%;
+                padding: 12px 32px;
+                font-size: 15px;
+            }
+
+            .lado-formulario {
+                width: 100%;
+                padding: 22px 16px;
+            }
+
+            .lado-formulario h1 {
+                font-size: 22px;
+                margin-bottom: 22px;
+            }
+
+            label {
+                font-size: 14px;
+            }
+
+            input,
+            select,
+            textarea {
+                font-size: 16px;
+            }
+
+            .pie-pagina {
+                margin-top: 35px;
+                padding: 18px 14px;
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        /* TABLETAS */
+        @media (min-width: 601px) and (max-width: 1024px) {
+            header {
+                flex-direction: column;
+                justify-content: center;
+                gap: 16px;
+                padding: 18px 22px;
+            }
+
+            .logo-contenedor {
+                justify-content: center;
+                max-width: 100%;
+            }
+
+            .texto-linea {
+                white-space: normal;
+                text-align: center;
+                font-size: 15px;
+            }
+
+            nav {
+                width: 100%;
+                justify-content: center;
+                gap: 10px 18px;
+            }
+
+            nav a {
+                margin: 0;
+                font-size: 15px;
+            }
+
+            .contenedor {
+                width: 100%;
+                max-width: 760px;
+                margin: 45px auto;
+                padding: 0 26px;
+                flex-direction: column;
+                align-items: center;
+                gap: 35px;
+            }
+
+            .lado-imagen {
+                width: 100%;
+                margin-top: 0;
+            }
+
+            .imagen-principal {
+                max-width: 420px;
+            }
+
+            .lado-formulario {
+                width: 100%;
+                max-width: 650px;
+                padding: 30px;
+            }
+
+            .lado-formulario h1 {
+                font-size: 26px;
+            }
+
+            .pie-pagina {
+                flex-direction: column;
+                text-align: center;
+                padding: 20px;
+            }
+        }
+
+        /* COMPUTADORES */
+        @media (min-width: 1025px) {
+            .contenedor {
+                flex-direction: row;
+                align-items: flex-start;
+            }
+
+            .lado-imagen {
+                margin-top: 110px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- CABECERA -->
+    <header>
+        <div class="logo-contenedor">
+            <div class="mariposa">
+                <img src="img/logo.png" alt="Mariposa">
+            </div>
+
+            <div class="texto-contenedor">
+                <div class="escarcha-contenedor" id="escarchas-texto"></div>
+                <div class="texto-linea">
+                    CREACIONES DETALLES y SOUVENIRS JANY
+                </div>
+            </div>
+        </div>
+
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="historia.html">Historia</a>
+            <a href="cotizacion.html">Cotización</a>
+            <a href="contactanos.html">Contáctanos</a>
+            <a href="galeria.html">Galería</a>
+        </nav>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="contenedor">
+
+        <div class="lado-imagen">
+            <img
+                src="img/cotizacion.png"
+                alt="Cotización — Creaciones Jany"
+                class="imagen-principal"
+            >
+
+            <!-- ENLACE A LA PÁGINA DE PLANTILLAS -->
+            <a href="plantillas.html" class="boton-plantillas">
+                PLANTILLAS
+            </a>
+        </div>
+
+        <!-- FORMULARIO -->
+        <div class="lado-formulario">
+            <h1>Solicitar Cotización</h1>
+
+            <form action="https://formspree.io/f/myewvone" method="POST">
+
+                <label for="nombre">Nombre completo:</label>
+                <input
+                    type="text"
+                    id="nombre"
+                    name="nombre"
+                    placeholder="Escribe tu nombre completo"
+                    required
+                >
+
+                <label for="telefono">Número de teléfono:</label>
+                <input
+                    type="tel"
+                    id="telefono"
+                    name="telefono"
+                    placeholder="Escribe tu número de teléfono"
+                >
+
+                <label for="email">Correo electrónico:</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Escribe tu correo electrónico"
+                    required
+                >
+
+                <label for="direccion">Dirección donde se realizará el evento:</label>
+                <input
+                    type="text"
+                    id="direccion"
+                    name="direccion"
+                    placeholder="Escribe la dirección del evento"
+                >
+
+                <label for="fecha">Día y fecha del evento:</label>
+                <input
+                    type="date"
+                    id="fecha"
+                    name="fecha_evento"
+                >
+
+                <label for="evento">Tipo de evento:</label>
+                <select id="evento" name="tipo_evento" required>
+                    <option value="">Selecciona una opción</option>
+                    <option value="boda">Boda</option>
+                    <option value="xv">XV Años</option>
+                    <option value="bautizo">Bautizo</option>
+                    <option value="cumple">Cumpleaños</option>
+                    <option value="otro">Otro evento</option>
+                </select>
+
+                <label for="plantilla">Selecciona la plantilla que deseas:</label>
+                <select id="plantilla" name="plantilla_seleccionada">
+                    <option value="">Selecciona una plantilla</option>
+                    <option value="Plantilla 1 - Matrimonio con flores">Plantilla 1 — Matrimonio (flores)</option>
+                    <option value="Plantilla 2 - XV años">Plantilla 2 — XV años</option>
+                    <option value="Plantilla 3 - XV años">Plantilla 3 — XV años</option>
+                    <option value="Plantilla 4 - XV años">Plantilla 4 — XV años</option>
+                    <option value="Plantilla 5 - XV años">Plantilla 5 — XV años</option>
+                    <option value="Plantilla 6 - XV años">Plantilla 6 — XV años</option>
+                    <option value="Plantilla 7 - XV años">Plantilla 7 — XV años</option>
+                    <option value="Plantilla 8 - XV años">Plantilla 8 — XV años</option>
+                    <option value="Plantilla 9 - XV años">Plantilla 9 — XV años</option>
+                    <option value="Plantilla 10 - XV años">Plantilla 10 — XV años</option>
+                    <option value="Plantilla 11 - XV años">Plantilla 11 — XV años</option>
+                    <option value="Plantilla 12 - XV años">Plantilla 12 — XV años</option>
+                    <option value="Mixto - combinar estilos">Mixto — combinar estilos</option>
+                    <option value="Personalizado">Personalizado</option>
+                </select>
+
+                <label for="colores_flores">Preferencia de flores y colores:</label>
+                <select id="colores_flores" name="preferencia_flores_colores">
+                    <option value="">Selecciona una combinación (opcional)</option>
+                    <option value="Matrimonio - blanco y marfil">Matrimonio — blanco y marfil</option>
+                    <option value="Matrimonio - rosado y blanco">Matrimonio — rosado y blanco</option>
+                    <option value="Matrimonio - rojo y blanco">Matrimonio — rojo y blanco</option>
+                    <option value="XV años - rosado y blanco">XV años — rosado y blanco</option>
+                    <option value="XV años - lila y blanco">XV años — lila y blanco</option>
+                    <option value="XV años - azul y blanco">XV años — azul y blanco</option>
+                    <option value="XV años - dorado y champaña">XV años — dorado y champaña</option>
+                    <option value="XV años - fucsia y blanco">XV años — fucsia y blanco</option>
+                    <option value="Mixto - combinar flores y colores a elección">Mixto — combinar flores y colores a elección</option>
+                    <option value="Personalizado - indicar en detalles">Personalizado — indicar en los detalles</option>
+                </select>
+
+                <label for="detalles">Cuéntanos lo que necesitas:</label>
+                <textarea
+                    id="detalles"
+                    name="detalles"
+                    rows="5"
+                    placeholder="Escribe aquí los detalles de tu solicitud..."
+                    required
+                ></textarea>
+
+                <button type="submit">Enviar Solicitud</button>
+
+            </form>
+        </div>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="pie-pagina">
+        <div class="pie-izquierda">
+            © 2026 Creaciones, Detalles y Souvenirs Jany — Todos los derechos reservados.
+        </div>
+
+        <div class="pie-derecha">
+            Hecho con mucho amor ❤️
+        </div>
+    </footer>
+
+    <!-- ESCARCHITAS SOBRE EL NOMBRE -->
+    <script>
+        function crearEscarcha() {
+            const contenedor = document.getElementById('escarchas-texto');
+
+            if (!contenedor) return;
+
+            const escarcha = document.createElement('div');
+            escarcha.classList.add('escarcha');
+
+            const tamano = Math.random() * 4 + 3;
+
+            escarcha.style.width = tamano + 'px';
+            escarcha.style.height = tamano + 'px';
+            escarcha.style.left = Math.random() * 100 + '%';
+
+            const duracion = Math.random() * 3 + 4;
+
+            escarcha.style.animationDuration = duracion + 's';
+            escarcha.style.opacity = Math.random() * 0.3 + 0.7;
+
+            contenedor.appendChild(escarcha);
+
+            setTimeout(() => {
+                escarcha.remove();
+            }, duracion * 1000);
+        }
+
+        setInterval(crearEscarcha, 450);
+    </script>
+
+</body>
+</html>

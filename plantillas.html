@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plantillas — Creaciones, Detalles y Souvenirs Jany</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        body {
+            background: #fff9fc;
+            color: #4a1a3c;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border: none;
+            draggable: false;
+        }
+
+        .cabecera {
+            background-color: #fcdde6;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo-contenedor {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+        }
+
+        .mariposa img {
+            height: 50px;
+            pointer-events: none;
+        }
+
+        .texto-contenedor {
+            position: relative;
+            display: inline-block;
+            overflow: hidden;
+        }
+
+        .escarcha-contenedor {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .escarcha {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: #ffffff;
+            border-radius: 50%;
+            box-shadow: 0 0 8px rgba(255,255,255,0.8);
+            animation: caerTexto linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes caerTexto {
+            0% { transform: translateY(-10px); opacity: 0; }
+            15% { opacity: 0.9; }
+            85% { opacity: 0.9; }
+            100% { transform: translateY(100%); opacity: 0; }
+        }
+
+        .texto-linea {
+            font-size: 16px;
+            letter-spacing: 1px;
+            white-space: nowrap;
+            background: linear-gradient(90deg, #b8960c, #d4af37, #ffd700, #e6c300, #b8960c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+
+        .menu a {
+            margin-left: 25px;
+            color: #8b2a5c;
+            font-size: 16px;
+        }
+
+        .contenido {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .titulo-seccion {
+            text-align: center;
+            font-size: 24px;
+            color: #8b1a60;
+            margin-bottom: 30px;
+        }
+
+        .libro {
+            background: #fff;
+            border-radius: 10px 20px 20px 10px;
+            box-shadow: 0 0 0 3px #d4af37, 5px 8px 25px rgba(90, 32, 64, 0.18);
+            padding: 40px 30px;
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            background-image: linear-gradient(90deg, #fdf6f9 0%, #ffffff 3%, #ffffff 97%, #fdf6f9 100%);
+        }
+
+        .pagina {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 400px;
+            width: 100%;
+        }
+
+        .imagen-pagina {
+            max-width: 100%;
+            max-height: 400px;
+            border-radius: 6px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .capa-proteger {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            z-index: 5;
+            cursor: default;
+        }
+
+        .navegacion {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            max-width: 500px;
+            margin-top: 25px;
+        }
+
+        .boton-libro {
+            background: linear-gradient(145deg, #fcdde6, #f8c8d5);
+            color: #8b1a60;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
+            box-shadow: 2px 3px 8px rgba(139, 26, 96, 0.15);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .boton-libro:hover {
+            transform: translateY(-2px);
+            box-shadow: 3px 4px 10px rgba(139, 26, 96, 0.2);
+        }
+
+        .boton-libro:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .numero-pagina {
+            font-size: 16px;
+            color: #8b1a60;
+            font-weight: 600;
+        }
+
+        .derechos {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 13px;
+            color: #996680;
+        }
+
+        .pie-pagina {
+            background-color: #fcdde6;
+            padding: 20px 30px;
+            margin-top: 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .pie-izquierda {
+            color: #5a2040;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .pie-derecha {
+            color: #802b54;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        /* TABLETS */
+        @media (min-width: 769px) and (max-width: 1024px) {
+
+            .cabecera {
+                padding: 15px 20px;
+                gap: 15px;
+            }
+
+            .logo-contenedor {
+                gap: 10px;
+            }
+
+            .texto-contenedor {
+                max-width: 100%;
+            }
+
+            .texto-linea {
+                font-size: 14px;
+                white-space: normal;
+            }
+
+            .menu {
+                display: flex;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            .menu a {
+                margin-left: 0;
+                font-size: 14px;
+            }
+
+            .contenido {
+                max-width: 850px;
+                padding: 0 25px;
+            }
+
+            .libro {
+                padding: 30px 20px;
+            }
+
+            .imagen-pagina {
+                max-height: 350px;
+            }
+        }
+
+        /* CELULARES */
+        @media (max-width: 768px) {
+
+            .cabecera {
+                flex-direction: column;
+                gap: 12px;
+                padding: 15px 15px;
+            }
+
+            .logo-contenedor {
+                width: 100%;
+                justify-content: center;
+                gap: 8px;
+            }
+
+            .mariposa img {
+                height: 45px;
+            }
+
+            .texto-contenedor {
+                max-width: calc(100% - 55px);
+            }
+
+            .texto-linea {
+                font-size: clamp(10px, 3.2vw, 13px);
+                white-space: normal;
+                overflow-wrap: anywhere;
+            }
+
+            .menu {
+                width: 100%;
+                display: flex;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 10px 15px;
+                text-align: center;
+            }
+
+            .menu a {
+                margin: 0;
+                font-size: 14px;
+            }
+
+            .contenido {
+                width: 100%;
+                margin: 25px auto;
+                padding: 0 15px;
+            }
+
+            .titulo-seccion {
+                font-size: 22px;
+                margin-bottom: 25px;
+            }
+
+            .libro {
+                padding: 25px 15px;
+                min-height: 350px;
+            }
+
+            .pagina {
+                min-height: 280px;
+                width: 100%;
+            }
+
+            .imagen-pagina {
+                width: auto;
+                max-width: 100%;
+                max-height: 300px;
+                object-fit: contain;
+            }
+
+            .navegacion {
+                width: 100%;
+                gap: 8px;
+                margin-top: 20px;
+            }
+
+            .boton-libro {
+                padding: 10px 16px;
+                font-size: 14px;
+                white-space: nowrap;
+            }
+
+            .numero-pagina {
+                font-size: 14px;
+                white-space: nowrap;
+            }
+
+            .derechos {
+                font-size: 12px;
+                line-height: 1.5;
+                padding: 0 5px;
+            }
+
+            .pie-pagina {
+                flex-direction: column;
+                text-align: center;
+                padding: 20px 15px;
+            }
+
+            .pie-izquierda {
+                font-size: 13px;
+            }
+
+            .pie-derecha {
+                font-size: 14px;
+            }
+        }
+
+        /* CELULARES PEQUEÑOS */
+        @media (max-width: 380px) {
+
+            .cabecera {
+                padding: 12px 10px;
+            }
+
+            .mariposa img {
+                height: 38px;
+            }
+
+            .texto-linea {
+                font-size: 10px;
+                letter-spacing: 0.5px;
+            }
+
+            .menu {
+                gap: 9px 10px;
+            }
+
+            .menu a {
+                font-size: 13px;
+            }
+
+            .contenido {
+                padding: 0 10px;
+            }
+
+            .titulo-seccion {
+                font-size: 20px;
+            }
+
+            .libro {
+                padding: 20px 10px;
+                min-height: 300px;
+            }
+
+            .pagina {
+                min-height: 240px;
+            }
+
+            .imagen-pagina {
+                max-height: 250px;
+            }
+
+            .navegacion {
+                gap: 5px;
+            }
+
+            .boton-libro {
+                padding: 9px 10px;
+                font-size: 12px;
+            }
+
+            .numero-pagina {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body oncontextmenu="return false;">
+
+    <div class="cabecera">
+        <div class="logo-contenedor">
+            <div class="mariposa">
+                <img src="img/logo.png" alt="Mariposa">
+            </div>
+
+            <div class="texto-contenedor">
+                <div class="escarcha-contenedor" id="escarchas-texto"></div>
+                <div class="texto-linea">CREACIONES DETALLES y SOUVENIRS JANY</div>
+            </div>
+        </div>
+
+        <div class="menu">
+            <a href="index.html">Inicio</a>
+            <a href="historia.html">Historia</a>
+            <a href="galeria.html">Galería</a>
+            <a href="plantillas.html">Plantillas</a>
+            <a href="cotizacion.html">Cotización</a>
+            <a href="contactanos.html">Contáctanos</a>
+        </div>
+    </div>
+
+    <div class="contenido">
+        <h2 class="titulo-seccion">✨ Nuestras Plantillas</h2>
+
+        <div class="libro">
+            <div class="capa-proteger"></div>
+
+            <div class="pagina">
+                <img src="" alt="Plantilla" id="imagen-actual" class="imagen-pagina">
+            </div>
+        </div>
+
+        <div class="navegacion">
+            <button class="boton-libro" id="btn-anterior" onclick="paginaAnterior()">← Anterior</button>
+
+            <span class="numero-pagina" id="numero-pagina">1 / 12</span>
+
+            <button class="boton-libro" id="btn-siguiente" onclick="paginaSiguiente()">Siguiente →</button>
+        </div>
+
+        <p class="derechos">© Todas las imágenes son propiedad exclusiva de Creaciones Detalles y Souvenirs Jany. Prohibida su reproducción sin autorización escrita.</p>
+    </div>
+
+    <footer class="pie-pagina">
+        <div class="pie-izquierda">
+            © 2026 Creaciones, Detalles y Souvenirs Jany — Todos los derechos reservados.<br>
+            Las imágenes son propiedad exclusiva. Prohibida su reproducción sin permiso.
+        </div>
+
+        <div class="pie-derecha">
+            Hecho con mucho amor ❤️
+        </div>
+    </footer>
+
+    <script>
+        const CARPETA = 'img/';
+
+        // ✅ Quitada la imagen 14, quedan 12 plantillas hasta la 29
+        const plantillas = [
+            'imagen 17.png',
+            'imagen 18.png',
+            'imagen 19.png',
+            'imagen 20.png',
+            'imagen 21.png',
+            'imagen 22.png',
+            'imagen 23.png',
+            'imagen 24.png',
+            'imagen 25.png',
+            'imagen 26.png',
+            'imagen 27.png',
+            'imagen 29.png'
+        ];
+
+        let paginaActual = 0;
+        const totalPaginas = plantillas.length;
+
+        function cargarPagina() {
+            document.getElementById('imagen-actual').src = CARPETA + plantillas[paginaActual];
+
+            document.getElementById('numero-pagina').textContent =
+                (paginaActual + 1) + ' / ' + totalPaginas;
+
+            document.getElementById('btn-anterior').disabled =
+                (paginaActual === 0);
+
+            document.getElementById('btn-siguiente').disabled =
+                (paginaActual === totalPaginas - 1);
+        }
+
+        function paginaAnterior() {
+            if (paginaActual > 0) {
+                paginaActual--;
+                cargarPagina();
+            }
+        }
+
+        function paginaSiguiente() {
+            if (paginaActual < totalPaginas - 1) {
+                paginaActual++;
+                cargarPagina();
+            }
+        }
+
+        function crearEscarcha() {
+            const contenedor = document.getElementById('escarchas-texto');
+            const escarcha = document.createElement('div');
+
+            escarcha.classList.add('escarcha');
+
+            const tamano = Math.random() * 4 + 3;
+            escarcha.style.width = tamano + 'px';
+            escarcha.style.height = tamano + 'px';
+            escarcha.style.left = Math.random() * 100 + '%';
+
+            const duracion = Math.random() * 3 + 4;
+            escarcha.style.animationDuration = duracion + 's';
+
+            contenedor.appendChild(escarcha);
+
+            setTimeout(() => escarcha.remove(), duracion * 1000);
+        }
+
+        setInterval(crearEscarcha, 450);
+
+        document.addEventListener('dragstart', e => e.preventDefault());
+
+        cargarPagina();
+    </script>
+
+</body>

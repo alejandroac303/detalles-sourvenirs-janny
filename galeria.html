@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galería — Creaciones Jany</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #fff5f8;
+            color: #5a2040;
+            width: 100%;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            border: none;
+            max-width: 100%;
+            height: auto;
+        }
+
+        header {
+            background: #fdd9e4;
+            padding: 15px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            width: 100%;
+        }
+
+        .logo-contenedor {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            min-width: 0;
+            max-width: 100%;
+        }
+
+        .mariposa img {
+            height: 50px;
+            width: auto;
+            display: block;
+        }
+
+        .texto-contenedor {
+            position: relative;
+            display: inline-block;
+            overflow: hidden;
+            min-width: 0;
+            max-width: 100%;
+        }
+
+        .escarcha-contenedor {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .escarcha {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: #ffffff;
+            border-radius: 50%;
+            box-shadow: 0 0 8px rgba(255,255,255,0.8),
+                        0 0 12px rgba(255,255,255,0.4);
+            animation: caerTexto linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes caerTexto {
+            0% {
+                transform: translateY(-10px);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.9;
+            }
+            85% {
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(100%);
+                opacity: 0;
+            }
+        }
+
+        .texto-linea {
+            position: relative;
+            z-index: 1;
+            font-size: 16px;
+            font-weight: 600;
+            color: #C9A227;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        nav a {
+            color: #802b54;
+            margin-left: 15px;
+            font-size: 16px;
+        }
+
+        nav a:hover {
+            color: #b74175;
+        }
+
+        h1 {
+            text-align: center;
+            color: #802b54;
+            margin: 40px 0 20px;
+            font-size: 26px;
+            padding: 0 15px;
+        }
+
+        .botones {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .carrito img {
+            width: 55px;
+            height: 55px;
+            object-fit: contain;
+        }
+
+        .galeria {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .producto {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(128, 43, 84, 0.1);
+            min-width: 0;
+        }
+
+        .producto img {
+            width: 100%;
+            height: 250px;
+            object-fit: contain;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .producto h3 {
+            color: #802b54;
+            margin-bottom: 8px;
+            font-size: 19px;
+        }
+
+        .precio {
+            font-size: 20px;
+            font-weight: bold;
+            color: #802b54;
+            margin-bottom: 12px;
+        }
+
+        .producto p {
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .boton-agregar {
+            display: inline-block;
+            background: #802b54;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 7px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .boton-agregar:hover {
+            background: #6a2445;
+        }
+
+        .pie-pagina {
+            background: #fdd9e4;
+            padding: 20px 30px;
+            margin-top: 60px;
+            text-align: center;
+            width: 100%;
+        }
+
+        /* CELULARES */
+        @media (max-width: 600px) {
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px 10px;
+            }
+
+            .logo-contenedor {
+                width: 100%;
+                justify-content: center;
+                gap: 8px;
+            }
+
+            .mariposa img {
+                height: 35px;
+            }
+
+            .texto-contenedor {
+                flex: 1;
+            }
+
+            .texto-linea {
+                font-size: clamp(9px, 3vw, 14px);
+                text-align: center;
+                overflow-wrap: anywhere;
+            }
+
+            nav {
+                width: 100%;
+                justify-content: center;
+                gap: 8px 12px;
+            }
+
+            nav a {
+                margin: 0;
+                font-size: 13px;
+            }
+
+            h1 {
+                font-size: 20px;
+                margin: 25px 0 15px;
+                line-height: 1.4;
+            }
+
+            .botones {
+                margin: 15px 0;
+            }
+
+            .galeria {
+                grid-template-columns: minmax(0, 1fr);
+                padding: 12px;
+                gap: 20px;
+            }
+
+            .producto {
+                width: 100%;
+                padding: 15px;
+            }
+
+            .producto img {
+                width: 100%;
+                height: 220px;
+                object-fit: contain;
+            }
+
+            .producto h3 {
+                font-size: 18px;
+                overflow-wrap: break-word;
+            }
+
+            .producto p {
+                font-size: 14px;
+                line-height: 1.6;
+                overflow-wrap: break-word;
+            }
+
+            .precio {
+                font-size: 19px;
+            }
+
+            .boton-agregar {
+                padding: 11px 20px;
+            }
+
+            .pie-pagina {
+                padding: 20px 12px;
+                margin-top: 35px;
+                font-size: 13px;
+                overflow-wrap: break-word;
+            }
+        }
+
+        /* TABLETAS */
+        @media (min-width: 601px) and (max-width: 1024px) {
+
+            header {
+                padding: 20px;
+                justify-content: center;
+                gap: 18px;
+            }
+
+            .logo-contenedor {
+                justify-content: center;
+            }
+
+            .texto-linea {
+                font-size: 14px;
+                overflow-wrap: break-word;
+            }
+
+            nav {
+                width: 100%;
+                justify-content: center;
+                gap: 12px;
+            }
+
+            nav a {
+                margin: 0;
+                font-size: 15px;
+            }
+
+            h1 {
+                font-size: 24px;
+                margin: 30px 0 20px;
+            }
+
+            .galeria {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                padding: 20px;
+                gap: 22px;
+            }
+
+            .producto {
+                padding: 16px;
+            }
+
+            .producto img {
+                width: 100%;
+                height: 230px;
+                object-fit: contain;
+            }
+
+            .producto p {
+                font-size: 14px;
+            }
+
+            .pie-pagina {
+                padding: 20px;
+            }
+        }
+
+        /* COMPUTADORES */
+        @media (min-width: 1025px) {
+
+            header {
+                justify-content: space-between;
+            }
+
+            .galeria {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            }
+
+            .producto img {
+                max-width: 100%;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo-contenedor">
+        <div class="mariposa">
+            <img src="img/logo.png" alt="Mariposa">
+        </div>
+
+        <div class="texto-contenedor">
+            <div class="escarcha-contenedor" id="escarchas-texto"></div>
+            <div class="texto-linea">
+                CREACIONES DETALLES Y SOUVENIRS JANY
+            </div>
+        </div>
+    </div>
+
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="historia.html">Historia</a>
+        <a href="cotizacion.html">Cotización</a>
+        <a href="contactanos.html">Contáctanos</a>
+        <a href="galeria.html">Galería</a>
+        <a href="plantillas.html">Plantillas</a>
+        <a href="compras.html">Compras</a>
+    </nav>
+</header>
+
+<h1>NUESTROS CENTROS DE MESA Y PLANTILLAS</h1>
+
+<div class="botones">
+    <!-- Carrito original, sin modificaciones -->
+    <div class="carrito">
+        <img src="img/compra.png" alt="Carrito de compras">
+    </div>
+</div>
+
+<div class="galeria">
+
+    <div class="producto" data-id="1">
+        <img src="img/imagen 1.png" alt="Centro de Mesa">
+        <h3>Centro de Mesa</h3>
+        <p>Aro exterior de 20cm por 20cm y aro interior de 10cm por 15cm, con una mariposa volando en una base plateada con 3 velones y diferentes flores.</p>
+        <div class="precio">$350.00 MXN</div>
+        <button type="button" class="boton-agregar">Agregar</button>
+    </div>
+
+    <div class="producto" data-id="2">
+        <img src="img/imagen 2.png" alt="Centro de Mesa">
+        <h3>Centro de Mesa</h3>
+        <p>Aro exterior de 20cm por 20cm y aro interior de 10cm por 15cm, con una mariposa volando en una base plateada con 3 velones y diferentes flores.</p>
+        <div class="precio">$450.00 MXN</div>
+        <button type="button" class="boton-agregar">Agregar</button>
+    </div>
+
+    <div class="producto" data-id="3">
+        <img src="img/imagen 3.png" alt="Centro de Mesa">
+        <h3>Centro de Mesa</h3>
+        <p>Aro de 20 cm por 20 cm con perlas y una mariposa volando con base morada metálica con detalles en metal y flores.</p>
+        <div class="precio">$250.00 MXN</div>
+        <button type="button" class="boton-agregar">Agregar</button>
+    </div>
+
+    <div class="producto" data-id="4">
+        <img src="img/imagen 4.png" alt="Centro de Mesa">
+        <h3>Centro de Mesa</h3>
+        <p>Copa de cristal con luces LED con follaje y flores. Ideal para Boda o Evento Especial.</p>
+        <div class="precio">$450.00 MXN</div>
+        <button type="button" class="boton-agregar">Agregar</button>
+    </div>
+
+    <div class="producto" data-id="5">
+        <img src="img/imagen 5.png" alt="Centro de Mesa">
+        <h3>Centro de Mesa</h3>
+        <p>Aro de 20 cm por 20 cm con perlas y una mariposa volando con base morada metálica con detalles en metal y flores.</p>
+        <div class="precio">$350.00 MXN</div>
+        <button type="button" class="boton-agregar">Agregar</button>
+    </div>
+
+    <div class="producto" data-id="6">
+        <img src="img/imagen 6.png" alt="Centro de Mesa">
+        <h3>Centro de Mesa</h3>
+        <p>Copa de Cristal con luces LED, follaje y flores. Ideal para Bodas.</p>
+        <div class="precio">$400.00 MXN</div>
+        <button type="button" class="boton-agregar">Agregar</button>
+    </div>
+
+    <div class="producto" data-id="7">
+        <img src="img/imagen 7.png" alt="Centro de Mesa">
+        <h3>Centro de Mesa</h3>
+        <p>Vela en una base plateada con flores y follaje. Ideal para Bodas o Evento Especial.</p>
+        <div class="precio">$350.00 MXN</div>
+        <button type="button" class="boton-agregar">Agregar</button>
+    </div>
+
+    <div class="producto" data-id="8">
+        <img src="img/imagen 8.png" alt="Plantilla">
+        <h3>Centro de Mesa</h3>
+        <p>Plantilla a 12cm a 15 cm con base dorada de 11 cm con flores rosas y nube. Para XV Años.</p>
+        <div class="precio">$450.00 MXN</div>
+        <button type="button" class="boton-agregar">Agregar</button>
+    </div>
+
+    <div class="producto" data-id="9">
+        <img src="img/imagen 9.png" alt="Centro de Mesa">
+        <h3>Centro de Mesa</h3>
+        <p>Corona plateada con números en dorado con una mariposa con base plateada con una flor blanca y nube. Para Evento de XV años.</p>
+        <div class="precio">$350.00 MXN</div>
+        <button type="button" class="boton-agregar">Agregar</button>
+    </div>
+
+    <div class="producto" data-id="10">
+        <img src="img/imagen 10.png" alt="Centro de Mesa">
+        <h3>Centro de Mesa</h3>
+        <p>Copa alta delgada con luces LED en rosas moradas y follajes varios con una mariposa plateada y tul rosa claro. Para XV años.</p>
+        <div class="precio">$350.00 MXN</div>
+        <button type="button" class="boton-agregar">Agregar</button>
+    </div>
+
+    <div class="producto" data-id="11">
+        <img src="img/imagen 11.png" alt="Centro de Mesa">
+        <h3>Centro de Mesa</h3>
+        <p>Aro exterior de 20cm por 20cm y aro interior de 10cm por 15cm, con una mariposa volando en una base plateada con 3 velones y diferentes flores.</p>
+        <div class="precio">$450.00 MXN</div>
+        <button type="button" class="boton-agregar">Agregar</button>
+    </div>
+
+    <div class="producto" data-id="12">
+        <img src="img/imagen 12.png" alt="Centro de Mesa">
+        <h3>Centro de Mesa</h3>
+        <p>Par de Copas de cristal con perlas y moño. Para Boda.</p>
+        <div class="precio">$400.00 MXN</div>
+        <button type="button" class="boton-agregar">Agregar</button>
+    </div>
+
+</div>
+
+<footer class="pie-pagina">
+    <p>© 2026 Creaciones, Detalles y Souvenirs Jany — Todos los derechos reservados.</p>
+</footer>
+
+<script>
+    function crearEscarcha() {
+        const contenedor = document.getElementById('escarchas-texto');
+        const escarcha = document.createElement('div');
+        escarcha.classList.add('escarcha');
+        const tamano = Math.random() * 4 + 3;
+        escarcha.style.width = tamano + 'px';
+        escarcha.style.height = tamano + 'px';
+        escarcha.style.left = Math.random() * 100 + '%';
+        const duracion = Math.random() * 3 + 4;
+        escarcha.style.animationDuration = duracion + 's';
+        escarcha.style.opacity = Math.random() * 0.3 + 0.7;
+        contenedor.appendChild(escarcha);
+        setTimeout(() => escarcha.remove(), duracion * 1000);
+    }
+
+    setInterval(crearEscarcha, 450);
+
+    const botonesAgregar = document.querySelectorAll(".boton-agregar");
+
+    botonesAgregar.forEach((boton) => {
+
+        boton.addEventListener("click", () => {
+
+            const producto = boton.closest(".producto");
+            const id = producto.dataset.id;
+            const imagen = producto.querySelector("img").getAttribute("src");
+            const nombre = producto.querySelector("h3").textContent.trim();
+
+            const textoPrecio = producto.querySelector(".precio").textContent;
+            const precio = Number(textoPrecio.replace(/[^0-9.]/g, ""));
+
+            const cantidad = 1;
+
+            let carrito = [];
+
+            try {
+                carrito = JSON.parse(localStorage.getItem("carritoJany")) || [];
+
+                if (!Array.isArray(carrito)) {
+                    carrito = [];
+                }
+            } catch (error) {
+                carrito = [];
+            }
+
+            const existente = carrito.find(item => item.id === id);
+
+            if (existente) {
+                existente.cantidad += cantidad;
+            } else {
+                carrito.push({
+                    id: id,
+                    nombre: nombre,
+                    imagen: imagen,
+                    precio: precio,
+                    cantidad: cantidad
+                });
+            }
+
+            try {
+                localStorage.setItem("carritoJany", JSON.stringify(carrito));
+
+                alert("¡Producto agregado correctamente a tu compra!");
+
+                window.location.href = "agregar.html";
+
+            } catch (error) {
+                alert("No se pudo guardar el producto. Revisa el almacenamiento del navegador.");
+            }
+
+        });
+
+    });
+</script>
+
+</body>
+</html>

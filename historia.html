@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosotros — Creaciones, Detalles y Souvenirs Jany</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        body {
+            background: #fff9fc;
+            color: #4a1a3c;
+        }
+        a { text-decoration: none; color: inherit; }
+        img { max-width: 100%; height: auto; border: none; draggable: false; }
+
+        /* 🎀 Cabecera */
+        .cabecera {
+            background-color: #fcdde6;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo-contenedor {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+        }
+
+        .mariposa img {
+            height: 50px;
+            pointer-events: none;
+        }
+
+        /* ✨ Contenedor del texto con escarchitas */
+        .texto-contenedor {
+            position: relative;
+            display: inline-block;
+            overflow: hidden;
+        }
+
+        /* ✨ Escarchitas BLANCAS que caen SOLO sobre el texto */
+        .escarcha-contenedor {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .escarcha {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: #ffffff;
+            border-radius: 50%;
+            box-shadow: 0 0 8px rgba(255, 255, 255, 0.8), 0 0 12px rgba(255, 255, 255, 0.4);
+            animation: caerTexto linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes caerTexto {
+            0% {
+                transform: translateY(-10px);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.9;
+            }
+            85% {
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(100%);
+                opacity: 0;
+            }
+        }
+
+        /* ✨ Texto HORIZONTAL, dorado, todo del mismo tamaño */
+        .texto-linea {
+            font-size: 16px;
+            letter-spacing: 1px;
+            white-space: nowrap;
+            background: linear-gradient(90deg, #b8960c, #d4af37, #ffd700, #e6c300, #b8960c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+
+        .menu a {
+            margin-left: 25px;
+            color: #8b2a5c;
+            font-size: 16px;
+        }
+
+        /* 📖 Contenido */
+        .contenido {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 50px 30px;
+            text-align: center;
+        }
+
+        .seccion {
+            margin-bottom: 50px;
+        }
+
+        .seccion h2 {
+            font-size: 24px;
+            color: #8b1a60;
+            margin-bottom: 20px;
+        }
+
+        .seccion p {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #5a2445;
+        }
+
+        .mision, .vision {
+            background: #fde8f0;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+
+        .mision h3, .vision h3 {
+            font-size: 20px;
+            color: #8b1a60;
+            margin-bottom: 12px;
+        }
+
+        /* 📌 Pie de página */
+        .pie-pagina {
+            background-color: #fcdde6;
+            padding: 20px 30px;
+            margin-top: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .pie-izquierda {
+            color: #5a2040;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .pie-derecha {
+            color: #802b54;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        /* Adaptación para tablets */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .cabecera {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .logo-contenedor {
+                justify-content: center;
+            }
+
+            .menu {
+                text-align: center;
+                display: flex;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            .menu a {
+                margin: 0 8px;
+            }
+
+            .contenido {
+                max-width: 90%;
+                padding: 40px 25px;
+            }
+
+            .pie-pagina {
+                padding: 20px;
+            }
+        }
+
+        /* Adaptación para celulares */
+        @media (max-width: 768px) {
+            .cabecera {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px 15px;
+            }
+
+            .logo-contenedor {
+                flex-direction: row;
+                justify-content: center;
+                gap: 10px;
+                max-width: 100%;
+            }
+
+            .mariposa img {
+                height: 42px;
+            }
+
+            .texto-linea {
+                font-size: 13px;
+                letter-spacing: 0.5px;
+                white-space: normal;
+                text-align: center;
+            }
+
+            .menu {
+                width: 100%;
+                text-align: center;
+                display: flex;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            .menu a {
+                margin: 0 5px;
+                font-size: 15px;
+            }
+
+            .contenido {
+                width: 100%;
+                max-width: 100%;
+                padding: 35px 18px;
+            }
+
+            .seccion {
+                margin-bottom: 35px;
+            }
+
+            .seccion h2 {
+                font-size: 21px;
+                margin-bottom: 15px;
+            }
+
+            .seccion p {
+                font-size: 16px;
+                line-height: 1.7;
+            }
+
+            .mision, .vision {
+                padding: 20px;
+                margin-top: 18px;
+            }
+
+            .mision h3, .vision h3 {
+                font-size: 19px;
+            }
+
+            .mision p, .vision p {
+                font-size: 16px;
+                line-height: 1.7;
+            }
+
+            .pie-pagina {
+                flex-direction: column;
+                text-align: center;
+                padding: 20px 15px;
+                gap: 12px;
+            }
+
+            .pie-izquierda {
+                font-size: 13px;
+            }
+
+            .pie-derecha {
+                font-size: 14px;
+            }
+        }
+
+        /* Adaptación para celulares pequeños */
+        @media (max-width: 380px) {
+            .cabecera {
+                padding: 12px 10px;
+            }
+
+            .logo-contenedor {
+                gap: 7px;
+            }
+
+            .mariposa img {
+                height: 35px;
+            }
+
+            .texto-linea {
+                font-size: 11px;
+                letter-spacing: 0;
+            }
+
+            .menu {
+                gap: 9px;
+            }
+
+            .menu a {
+                font-size: 13px;
+                margin: 0 3px;
+            }
+
+            .contenido {
+                padding: 28px 13px;
+            }
+
+            .seccion h2 {
+                font-size: 19px;
+            }
+
+            .seccion p,
+            .mision p,
+            .vision p {
+                font-size: 15px;
+                line-height: 1.6;
+            }
+
+            .mision, .vision {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+<body oncontextmenu="return false;">
+
+    <!-- 🎀 Menú -->
+    <div class="cabecera">
+        <div class="logo-contenedor">
+            <div class="mariposa">
+                <img src="img/logo.png" alt="Mariposa">
+            </div>
+            <div class="texto-contenedor">
+                <!-- ✨ Escarchitas sobre el texto -->
+                <div class="escarcha-contenedor" id="escarchas-texto"></div>
+                
+                <!-- ✨ Texto sin la palabra "de" -->
+                <div class="texto-linea">CREACIONES DETALLES y SOUVENIRS JANY</div>
+            </div>
+        </div>
+        <div class="menu">
+            <a href="index.html">Inicio</a>
+            <a href="historia.html">Historia</a>
+            <a href="cotizacion.html">Cotización</a>
+            <a href="contactanos.html">Contáctanos</a>
+            <a href="galeria.html">Galería</a>
+        </div>
+    </div>
+
+    <!-- 📖 Contenido de Nosotros -->
+    <div class="contenido">
+
+        <div class="seccion">
+            <h2>✨ Detalles que cuentan tu historia</h2>
+            <p>Centros de mesa y recuerdos personalizados para Bodas, XV años, Bautizos, Cumpleaños y más. Piezas armadas una por una, para que tus invitados se lleven un pedacito de tu celebración.</p>
+        </div>
+
+        <div class="seccion">
+            <h2>📖 Un taller pequeño, con muchísimo corazón</h2>
+            <p>Las manualidades siempre han sido mi pasión. Lo que comenzó como un pasatiempo creando recuerdos y decoraciones para familiares y amigos, hoy se ha convertido en un proyecto lleno de creatividad, dedicación y amor por los detalles. Cada creación es realizada artesanalmente, cuidando cada detalle y dedicando el tiempo necesario para ofrecer piezas únicas. Gracias por confiar en mi trabajo.</p>
+        </div>
+
+        <div class="mision">
+            <h3>💫 Misión</h3>
+            <p>Crear piezas personalizadas llenas de calidez y cuidado artesanal para acompañar tus momentos más importantes, convencidos de que los pequeños detalles marcan la gran diferencia.</p>
+        </div>
+
+        <div class="vision">
+            <h3>🌟 Visión</h3>
+            <p>Ser referentes en productos personalizados con sentido humano y calidad artesanal, presentes en las celebraciones que más importan y diseñados para perdurar en el tiempo.</p>
+        </div>
+
+    </div>
+
+    <!-- 📌 Pie de página sin la palabra "de" -->
+    <footer class="pie-pagina">
+        <div class="pie-izquierda">
+            © 2026 Creaciones, Detalles y Souvenirs Jany — Todos los derechos reservados.<br>
+            
+        </div>
+        <div class="pie-derecha">
+            Hecho con mucho amor ❤️
+        </div>
+    </footer>
+
+    <!-- ✨ JavaScript: Escarchitas blancas y lentitas -->
+    <script>
+        function crearEscarcha() {
+            const contenedor = document.getElementById('escarchas-texto');
+            const escarcha = document.createElement('div');
+            escarcha.classList.add('escarcha');
+            
+            const tamano = Math.random() * 4 + 3;
+            escarcha.style.width = tamano + 'px';
+            escarcha.style.height = tamano + 'px';
+            escarcha.style.left = Math.random() * 100 + '%';
+            
+            // Más lenta: entre 4 y 7 segundos
+            const duracion = Math.random() * 3 + 4;
+            escarcha.style.animationDuration = duracion + 's';
+            escarcha.style.opacity = Math.random() * 0.3 + 0.7;
+            
+            contenedor.appendChild(escarcha);
+            
+            setTimeout(() => escarcha.remove(), duracion * 1000);
+        }
+
+        // Aparecen con menos frecuencia, más suave
+        setInterval(crearEscarcha, 450);
+    </script>
+
+</body>
+</html>

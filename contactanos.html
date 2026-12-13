@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contáctanos — Creaciones, Detalles y Souvenirs Jany</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        body {
+            background: #fff9fc;
+            color: #4a1a3c;
+            font-family: Arial, sans-serif;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            border: none;
+            max-width: 100%;
+            height: auto;
+            user-drag: none;
+            -webkit-user-drag: none;
+            pointer-events: none;
+        }
+
+        /* ========== CABECERA ========== */
+
+        header {
+            background-color: #fdd9e4;
+            padding: 15px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            width: 100%;
+        }
+
+        .logo-contenedor {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+            min-width: 0;
+            max-width: 100%;
+        }
+
+        .mariposa img {
+            height: 50px;
+            width: auto;
+            display: block;
+            pointer-events: none;
+        }
+
+        .texto-contenedor {
+            position: relative;
+            display: inline-block;
+            overflow: hidden;
+            min-width: 0;
+            max-width: 100%;
+        }
+
+        .escarcha-contenedor {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .escarcha {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: #ffffff;
+            border-radius: 50%;
+            box-shadow:
+                0 0 8px rgba(255, 255, 255, 0.8),
+                0 0 12px rgba(255, 255, 255, 0.4);
+            animation: caerTexto linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes caerTexto {
+            0% {
+                transform: translateY(-10px);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.9;
+            }
+            85% {
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(100%);
+                opacity: 0;
+            }
+        }
+
+        .texto-linea {
+            font-size: 16px;
+            letter-spacing: 1px;
+            white-space: nowrap;
+            background: linear-gradient(
+                90deg,
+                #b8960c,
+                #d4af37,
+                #ffd700,
+                #e6c300,
+                #b8960c
+            );
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ========== MENÚ ========== */
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        nav a {
+            color: #802b54;
+            font-size: 16px;
+            margin-left: 15px;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #b74175;
+        }
+
+        /* ========== CONTENIDO ========== */
+
+        .contenido {
+            width: 100%;
+            max-width: 700px;
+            margin: 80px auto;
+            text-align: center;
+            padding: 0 30px;
+            flex: 1;
+        }
+
+        .contenido h1 {
+            font-size: 32px;
+            color: #8b1a60;
+            margin-bottom: 50px;
+        }
+
+        .dato {
+            font-size: 18px;
+            margin-bottom: 25px;
+            color: #5a2445;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .mensaje {
+            margin-top: 35px;
+            font-size: 17px;
+            color: #702450;
+            line-height: 1.6;
+        }
+
+        /* ========== PIE DE PÁGINA ========== */
+
+        .pie-pagina {
+            background-color: #fdd9e4;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            width: 100%;
+        }
+
+        .pie-izquierda {
+            color: #5a2040;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .pie-derecha {
+            color: #802b54;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        /* ========== CELULARES ========== */
+
+        @media (max-width: 600px) {
+
+            header {
+                flex-direction: column;
+                justify-content: center;
+                gap: 15px;
+                padding: 15px 10px;
+            }
+
+            .logo-contenedor {
+                width: 100%;
+                justify-content: center;
+                gap: 8px;
+            }
+
+            .mariposa img {
+                height: 35px;
+            }
+
+            .texto-contenedor {
+                flex: 1;
+            }
+
+            .texto-linea {
+                font-size: clamp(9px, 3vw, 13px);
+                letter-spacing: 0.5px;
+                white-space: normal;
+                overflow-wrap: anywhere;
+            }
+
+            nav {
+                width: 100%;
+                justify-content: center;
+                gap: 8px 12px;
+            }
+
+            nav a {
+                margin: 0;
+                font-size: 13px;
+            }
+
+            .contenido {
+                margin: 40px auto 50px;
+                padding: 0 18px;
+            }
+
+            .contenido h1 {
+                font-size: 25px;
+                margin-bottom: 35px;
+            }
+
+            .dato {
+                font-size: 16px;
+                margin-bottom: 22px;
+                line-height: 1.6;
+            }
+
+            .mensaje {
+                font-size: 15px;
+                margin-top: 28px;
+            }
+
+            .pie-pagina {
+                flex-direction: column;
+                text-align: center;
+                padding: 20px 12px;
+                gap: 12px;
+            }
+
+            .pie-izquierda {
+                font-size: 12px;
+                overflow-wrap: anywhere;
+            }
+
+            .pie-derecha {
+                font-size: 14px;
+            }
+        }
+
+        /* ========== TABLETAS ========== */
+
+        @media (min-width: 601px) and (max-width: 1024px) {
+
+            header {
+                padding: 20px;
+                justify-content: center;
+                gap: 18px;
+            }
+
+            .logo-contenedor {
+                justify-content: center;
+            }
+
+            .texto-linea {
+                font-size: 14px;
+            }
+
+            nav {
+                width: 100%;
+                justify-content: center;
+                gap: 12px;
+            }
+
+            nav a {
+                margin: 0;
+                font-size: 15px;
+            }
+
+            .contenido {
+                margin: 60px auto;
+                padding: 0 35px;
+            }
+
+            .contenido h1 {
+                font-size: 29px;
+                margin-bottom: 40px;
+            }
+
+            .dato {
+                font-size: 17px;
+            }
+
+            .pie-pagina {
+                justify-content: center;
+                text-align: center;
+                padding: 20px;
+            }
+        }
+
+        /* ========== COMPUTADORES ========== */
+
+        @media (min-width: 1025px) {
+
+            header {
+                justify-content: space-between;
+            }
+
+            .contenido {
+                max-width: 700px;
+            }
+        }
+    </style>
+</head>
+
+<body oncontextmenu="return false;">
+
+    <!-- CABECERA -->
+
+    <header>
+
+        <div class="logo-contenedor">
+
+            <div class="mariposa">
+                <img src="img/logo.png" alt="Mariposa">
+            </div>
+
+            <div class="texto-contenedor">
+                <div
+                    class="escarcha-contenedor"
+                    id="escarchas-texto">
+                </div>
+
+                <div class="texto-linea">
+                    CREACIONES DETALLES y SOUVENIRS JANY
+                </div>
+            </div>
+
+        </div>
+
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="historia.html">Historia</a>
+            <a href="cotizacion.html">Cotización</a>
+            <a href="contáctanos.html">Contactanos</a>
+            <a href="galeria.html">Galería</a>
+        </nav>
+
+    </header>
+
+    <!-- CONTENIDO DE CONTÁCTANOS -->
+
+    <main class="contenido">
+
+        <h1>Contáctanos</h1>
+
+        <div class="dato">
+            📧 Correo:
+            creacionesysouvenirsjany072@gmail.com
+        </div>
+
+        <div class="dato">
+            💬 WhatsApp: (+52) 5525394799
+        </div>
+
+        <div class="dato">
+            📍 Ubicación: Playa del Carmen, México
+        </div>
+
+        <p class="mensaje">
+            Estamos aquí para hacer de tu evento algo inolvidable ✨
+        </p>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+
+    <footer class="pie-pagina">
+
+        <div class="pie-izquierda">
+            © 2026 Creaciones, Detalles y Souvenirs Jany —
+            Todos los derechos reservados.<br>
+
+            Las imágenes son propiedad exclusiva.
+            Prohibida su reproducción sin permiso.
+        </div>
+
+        <div class="pie-derecha">
+            Hecho con mucho amor ❤️
+        </div>
+
+    </footer>
+
+    <!-- ESCARCHITAS -->
+
+    <script>
+
+        function crearEscarcha() {
+
+            const contenedor =
+                document.getElementById('escarchas-texto');
+
+            const escarcha =
+                document.createElement('div');
+
+            escarcha.classList.add('escarcha');
+
+            const tamano = Math.random() * 4 + 3;
+
+            escarcha.style.width = tamano + 'px';
+            escarcha.style.height = tamano + 'px';
+
+            escarcha.style.left =
+                Math.random() * 100 + '%';
+
+            const duracion = Math.random() * 3 + 4;
+
+            escarcha.style.animationDuration =
+                duracion + 's';
+
+            escarcha.style.opacity =
+                Math.random() * 0.3 + 0.7;
+
+            contenedor.appendChild(escarcha);
+
+            setTimeout(() => {
+                escarcha.remove();
+                }, duracion * 1000);
+        }
+
+        setInterval(crearEscarcha, 450);
+
+    </script>
+
+</body>
+</html>
